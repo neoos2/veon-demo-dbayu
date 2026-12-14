@@ -1,0 +1,56 @@
+---
+// One booking panel per page (R-UX-001): channels that connect at once. No form, nothing is "sent".
+// Opened by any [data-book] trigger (src/scripts/main.ts); without JS those triggers are plain links to #contacts.
+import Icon from "./Icon.astro";
+import { phones, channels } from "../data/clinic";
+---
+<dialog class="booking" id="booking" aria-labelledby="booking-title" data-booking>
+  <div class="booking__sheet">
+    <div class="booking__head">
+      <h2 class="booking__title" id="booking-title">Як вам зручніше записатись?</h2>
+      <button class="booking__close" type="button" data-booking-close>
+        <Icon name="close" size={22} />
+        <span class="visually-hidden">Закрити</span>
+      </button>
+    </div>
+    <p class="booking__topic" data-booking-topic hidden></p>
+    <ul class="booking__list" data-rec="R-UX-001,R-UX-003,GA-R002,MA-R002">
+      <li>
+        <a class="booking__channel booking__channel--main" href={phones.free.href}>
+          <Icon name="phone" size={22} />
+          <span><span class="booking__label">Подзвонити безкоштовно</span><span class="booking__value">{phones.free.label}</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="booking__channel" href={channels.viber}>
+          <Icon name="viber" size={22} />
+          <span><span class="booking__label">Написати у Viber</span><span class="booking__value">+380 50 100 00 65</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="booking__channel" href={channels.telegram}>
+          <Icon name="telegram" size={22} />
+          <span><span class="booking__label">Написати у Telegram</span><span class="booking__value">+380 50 100 00 65</span></span>
+        </a>
+      </li>
+      <li>
+        <a class="booking__channel" href={channels.direct}>
+          <Icon name="instagram" size={22} />
+          <span><span class="booking__label">Instagram Direct</span><span class="booking__value">@dbayu.mc</span></span>
+        </a>
+      </li>
+    </ul>
+    <div class="booking__more">
+      <p class="booking__mobiles">
+        <span class="booking__caption">Мобільні</span>
+        <a href={phones.mobile[0].href}>{phones.mobile[0].label}</a>
+        <span class="booking__sep">або</span>
+        <a href={phones.mobile[1].href}>{phones.mobile[1].label}</a>
+      </p>
+      <p class="booking__hours">
+        <span class="booking__caption">Графік</span>
+        пн–пт 08:00–19:00, сб 09:00–16:00, нд 10:00–16:00
+      </p>
+    </div>
+  </div>
+</dialog>

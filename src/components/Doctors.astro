@@ -1,0 +1,30 @@
+---
+// Лікарі: 31 у центрі (BA-F001), вісім портретів з головної поточного сайту. На телефоні — стрічка зі snap.
+import FutureLink from "./FutureLink.astro";
+import { doctors, SOON } from "../data/clinic";
+const B = import.meta.env.BASE_URL;
+---
+<section id="doctors" class="doctors section" data-rec="W-R003" aria-labelledby="doctors-title">
+  <div class="container">
+    <div class="doctors__head">
+      <h2 id="doctors-title"><span class="doctors__count">31</span> лікар центру</h2>
+      <p class="section__note">Сімейні лікарі, педіатри і вузькі спеціалісти. Ось кілька з них.</p>
+      <FutureLink note={SOON} class="doctors__all">Усі лікарі</FutureLink>
+    </div>
+    <ul class="doctors__list">
+      {doctors.map((d) => (
+        <li class="doctor">
+          <img
+            src={`${B}img/doctor-${d.slug}-400.webp`}
+            srcset={`${B}img/doctor-${d.slug}-400.webp 400w, ${B}img/doctor-${d.slug}-600.webp 600w`}
+            sizes="(min-width: 64rem) 22vw, 70vw"
+            width="400" height="500" loading="lazy" decoding="async" alt={d.name}
+          />
+          <p class="doctor__name">{d.name}</p>
+          <p class="doctor__role">{d.role}</p>
+          <p class="doctor__who">{d.who}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

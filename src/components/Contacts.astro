@@ -1,0 +1,54 @@
+---
+// Контакти і графік (BA-F002): the end of every scenario. Graphite field; red is never used on it.
+import Icon from "./Icon.astro";
+import WeekStrip from "./WeekStrip.astro";
+import { phones, channels, address } from "../data/clinic";
+const B = import.meta.env.BASE_URL;
+---
+<section id="contacts" class="contacts section on-dark" data-rec="R-UX-003" aria-labelledby="contacts-title">
+  <div class="container">
+    <div class="contacts__head">
+      <h2 id="contacts-title">Контакти і графік</h2>
+      <div class="contacts__status" data-status>Працюємо щодня, включно з неділею</div>
+    </div>
+
+    <WeekStrip variant="full" />
+
+    <div class="contacts__grid">
+      <div class="contacts__phones">
+        <a class="contacts__free" href={phones.free.href}>
+          <span class="contacts__num">{phones.free.label}</span>
+          <span class="contacts__cap">безкоштовно</span>
+        </a>
+        <p class="contacts__mobiles">
+          <span class="contacts__cap">Мобільні</span>
+          <a class="contacts__num contacts__num--s" href={phones.mobile[0].href}>{phones.mobile[0].label}</a>
+          <span class="contacts__or">або</span>
+          <a class="contacts__num contacts__num--s" href={phones.mobile[1].href}>{phones.mobile[1].label}</a>
+        </p>
+        <a class="btn btn--light contacts__book" href="#contacts" data-book data-rec="R-UX-001">Записатись</a>
+      </div>
+
+      <ul class="contacts__channels">
+        <li><a href={channels.viber}><Icon name="viber" /> <span>Viber</span></a></li>
+        <li><a href={channels.telegram}><Icon name="telegram" /> <span>Telegram</span></a></li>
+        <li><a href={channels.direct}><Icon name="instagram" /> <span>Instagram Direct</span></a></li>
+        <li><a href={`mailto:${channels.email}`}><Icon name="mail" /> <span>{channels.email}</span></a></li>
+      </ul>
+
+      <div class="contacts__place">
+        <img
+          src={B + "img/contacts-facade-720.webp"}
+          srcset={`${B}img/contacts-facade-720.webp 720w, ${B}img/contacts-facade-1200.webp 1200w`}
+          sizes="(min-width: 64rem) 34vw, 100vw"
+          width="720" height="480" loading="lazy" decoding="async"
+          alt="Вхід до медичного центру «Дбаю» з вивіскою"
+        />
+        <address class="contacts__address">
+          {address.street}<br />{address.city}
+        </address>
+        <a class="contacts__map" href={address.map} target="_blank" rel="noopener"><Icon name="pin" /> <span>Маршрут на карті</span></a>
+      </div>
+    </div>
+  </div>
+</section>

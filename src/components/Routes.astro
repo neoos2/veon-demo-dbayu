@@ -1,0 +1,53 @@
+---
+// «Кому потрібна допомога» — index of every direction with «від … грн» where the price is known (R-UX-004, R-UX-005).
+// Without JS all four groups stand one under another; main.ts turns them into tabs.
+import FutureLink from "./FutureLink.astro";
+import { routes, SOON } from "../data/clinic";
+const B = import.meta.env.BASE_URL;
+---
+<section id="routes" class="routes section" data-rec="R-UX-004,R-UX-006" aria-labelledby="routes-title">
+  <div class="container">
+    <div class="routes__head">
+      <h2 id="routes-title">Кому потрібна допомога</h2>
+      <p class="section__note">Усі напрями центру — дорослим і дітям. Ціни з прайсу, актуального на 04.12.2026.</p>
+    </div>
+
+    <div class="routes__tabs-wrap" data-tabs>
+      <div class="routes__tabs" role="tablist" aria-label="Групи напрямів">
+        {routes.map((g, i) => (
+          <button class="routes__tab" type="button" role="tab" id={`tab-${g.id}`} aria-controls={`panel-${g.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1} data-tab={g.id}>{g.tab}</button>
+        ))}
+      </div>
+
+      {routes.map((g) => (
+        <div class="routes__panel" id={`panel-${g.id}`} role="tabpanel" aria-labelledby={`tab-${g.id}`} data-panel={g.id}>
+          <figure class="routes__photo">
+            <img
+              src={B + g.img.src}
+              srcset={g.img.srcset ? g.img.srcset.split(", ").map((s) => B + s).join(", ") : undefined}
+              sizes="(min-width: 64rem) 30vw, 50vw"
+              width={g.img.w} height={g.img.h} alt={g.img.alt} loading="lazy" decoding="async"
+            />
+          </figure>
+          <div class="routes__body">
+            <h3 class="routes__group">{g.title}</h3>
+            <p class="routes__lead">{g.lead}</p>
+            <ul class="routes__index" data-rec="R-UX-005">
+              {g.items.map((d) => (
+                <li class="routes__item">
+                  <FutureLink note={SOON} class="routes__name">{d.name}</FutureLink>
+                  {d.price && <span class="routes__price">{d.price}</span>}
+                </li>
+              ))}
+            </ul>
+            {g.extra && <p class="routes__extra">{g.extra}</p>}
+            <div class="routes__actions">
+              <a class="btn btn--primary" href="#contacts" data-book data-book-topic={g.title} data-rec="R-UX-001">Записатись</a>
+              <FutureLink note={SOON} class="routes__price-link">Повний прайс: 184 позиції</FutureLink>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

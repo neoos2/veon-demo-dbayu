@@ -1,0 +1,28 @@
+---
+// Новини і статті лікарів: два останні матеріали з поточного сайту (BA-F011). Quiet block.
+import FutureLink from "./FutureLink.astro";
+import { news, SOON } from "../data/clinic";
+const B = import.meta.env.BASE_URL;
+---
+<section id="updates" class="updates section" aria-labelledby="updates-title">
+  <div class="container updates__grid">
+    <div class="updates__head">
+      <h2 id="updates-title">Новини і статті лікарів</h2>
+      <p class="updates__links">
+        <FutureLink note={SOON}>Усі новини</FutureLink>
+        <FutureLink note={SOON}>Статті</FutureLink>
+      </p>
+    </div>
+    <ul class="updates__list">
+      {news.map((n) => (
+        <li class="update">
+          <img src={B + n.img} width="320" height="320" loading="lazy" decoding="async" alt={n.alt} />
+          <div class="update__text">
+            <time datetime={n.iso}>{n.date}</time>
+            <h3 class="update__title"><FutureLink note={SOON}>{n.title}</FutureLink></h3>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

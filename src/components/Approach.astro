@@ -1,0 +1,37 @@
+---
+// Чому «Дбаю»: чотири тези (BA-F003, BA-F004, BA-F006, BA-F002) і ліцензія (BA-F007). Replaces the 7-line brand block (R-UX-006).
+import { legal } from "../data/clinic";
+const B = import.meta.env.BASE_URL;
+const points = [
+  { t: "Без білих халатів", d: "Синдром білого халата лякає і дітей, і дорослих. У нас халатів ви не побачите." },
+  { t: "Доказова медицина", d: "Міжнародні протоколи: без зайвих обстежень і препаратів з недоведеною ефективністю." },
+  { t: "Засновники — сімʼя лікарів", d: "Василь і Юлія Довганич. Юлія Євгенівна — медичний директор центру." },
+  { t: "Щодня, включно з неділею", d: "Пн–пт 08:00–19:00, сб 09:00–16:00, нд 10:00–16:00." },
+];
+---
+<section id="approach" class="approach" data-rec="R-UX-006,W-R004" aria-labelledby="approach-title">
+  <div class="approach__grid">
+    <figure class="approach__photo">
+      <img
+        src={B + "img/approach-uzd-960.webp"}
+        srcset={`${B}img/approach-uzd-640.webp 640w, ${B}img/approach-uzd-960.webp 960w`}
+        sizes="(min-width: 64rem) 55vw, 100vw"
+        width="960" height="1440" loading="lazy" decoding="async"
+        alt="Лікарка «Дбаю» в червоному робочому одязі проводить УЗД"
+      />
+    </figure>
+    <div class="approach__body">
+      <h2 id="approach-title">Чому «Дбаю»</h2>
+      <p class="approach__slogan">Дбати — це більше, ніж лікувати</p>
+      <ul class="approach__points">
+        {points.map((p) => (
+          <li>
+            <h3>{p.t}</h3>
+            <p>{p.d}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="approach__license">{legal.license}</p>
+    </div>
+  </div>
+</section>

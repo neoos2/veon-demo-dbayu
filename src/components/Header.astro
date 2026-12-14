@@ -1,0 +1,64 @@
+---
+import Icon from "./Icon.astro";
+import { phones, channels } from "../data/clinic";
+
+interface Props { onHome?: boolean; }
+const { onHome = true } = Astro.props;
+const B = import.meta.env.BASE_URL;
+const home = onHome ? "" : B;
+const nav = [
+  { label: "Дітям", href: `${home}#routes`, tab: "kids" },
+  { label: "Дорослим", href: `${home}#routes`, tab: "adults" },
+  { label: "Декларація", href: `${home}#declaration` },
+  { label: "Лікарі", href: `${home}#doctors` },
+  { label: "Про нас", href: `${home}#approach` },
+  { label: "Контакти", href: `${home}#contacts` },
+];
+---
+<header class="site-header" data-header>
+  <div class="container site-header__row">
+    <button class="site-header__burger" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-open>
+      <Icon name="menu" size={24} />
+      <span class="visually-hidden">Меню</span>
+    </button>
+    <a class="site-header__logo" href={onHome ? "#top" : B}>
+      <img src={B + "img/logo-horizontal.svg"} alt="Медичний центр «Дбаю»" width="178" height="48" />
+    </a>
+    <nav class="site-nav" aria-label="Головне меню">
+      <ul>
+        {nav.map((n) => <li><a href={n.href} data-tab-link={n.tab}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <a class="site-header__phone" href={phones.free.href}>
+      <span class="site-header__phone-num">{phones.free.label}</span>
+      <span class="site-header__phone-note">{phones.free.note}</span>
+    </a>
+    <a class="site-header__call" href={phones.free.href} data-rec="R-UX-002">
+      <Icon name="phone" size={22} />
+      <span class="visually-hidden">Подзвонити безкоштовно {phones.free.label}</span>
+    </a>
+    <a class="btn btn--primary site-header__book" href={`${home}#contacts`} data-book data-rec="R-UX-001">Записатись</a>
+  </div>
+
+  <div class="mmenu" id="mobile-menu" hidden data-menu>
+    <div class="mmenu__top container">
+      <a class="site-header__logo" href={onHome ? "#top" : B} data-menu-close>
+        <img src={B + "img/logo-horizontal.svg"} alt="Медичний центр «Дбаю»" width="178" height="48" />
+      </a>
+      <button class="mmenu__close" type="button" data-menu-close>
+        <Icon name="close" size={24} />
+        <span class="visually-hidden">Закрити меню</span>
+      </button>
+    </div>
+    <nav class="mmenu__nav container" aria-label="Меню на телефоні">
+      <ul>
+        {nav.map((n) => <li><a href={n.href} data-tab-link={n.tab} data-menu-close>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <ul class="mmenu__channels container" data-rec="R-UX-003">
+      <li><a href={phones.free.href}><Icon name="phone" /> Подзвонити безкоштовно {phones.free.label}</a></li>
+      <li><a href={channels.viber}><Icon name="viber" /> Написати у Viber</a></li>
+      <li><a href={channels.telegram}><Icon name="telegram" /> Написати у Telegram</a></li>
+    </ul>
+  </div>
+</header>

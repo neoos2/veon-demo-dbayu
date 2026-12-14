@@ -1,0 +1,46 @@
+---
+// Декларація (R-UX-007): огляд для пацієнтів з декларацією безкоштовний (BA-F009). No form in the demo:
+// real channels now, the online request is a FutureLink.
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { phones, channels } from "../data/clinic";
+---
+<section id="declaration" class="decl section" data-rec="R-UX-007" aria-labelledby="decl-title">
+  <div class="container decl__grid">
+    <div class="decl__lead">
+      <h2 id="decl-title">Декларація з сімейним лікарем</h2>
+      <p class="decl__big">Огляд — безкоштовно</p>
+      <p class="decl__note">для пацієнтів з підписаною декларацією: у сімейного лікаря або педіатра</p>
+    </div>
+    <div class="decl__body">
+      <p class="decl__text">Декларацію підписують дорослі й діти. Щоб почати, зателефонуйте або напишіть у месенджер.</p>
+      <ol class="decl__ways">
+        <li>
+          <a class="decl__way" href={phones.free.href}>
+            <Icon name="phone" size={22} />
+            <span class="decl__way-label">Подзвонити безкоштовно</span>
+            <span class="decl__way-value">{phones.free.label}</span>
+          </a>
+        </li>
+        <li>
+          <a class="decl__way" href={channels.viber}>
+            <Icon name="viber" size={22} />
+            <span class="decl__way-label">Написати у Viber</span>
+            <span class="decl__way-value">+380 50 100 00 65</span>
+          </a>
+        </li>
+        <li>
+          <a class="decl__way" href={channels.telegram}>
+            <Icon name="telegram" size={22} />
+            <span class="decl__way-label">Написати у Telegram</span>
+            <span class="decl__way-value">+380 50 100 00 65</span>
+          </a>
+        </li>
+      </ol>
+      <p class="decl__more">
+        <a href="#doctors">Сімейні лікарі центру</a>
+        <FutureLink note="Онлайн-заявка зʼявиться в повній версії сайту" class="decl__future">Онлайн-заявка на декларацію</FutureLink>
+      </p>
+    </div>
+  </div>
+</section>

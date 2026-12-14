@@ -1,0 +1,36 @@
+---
+// Footer: white, logo in colour, legal data and licence; socials as text (only confirmed profiles).
+import FutureLink from "./FutureLink.astro";
+import { legal, address, phones, socials, SOON } from "../data/clinic";
+interface Props { onHome?: boolean; }
+const { onHome = true } = Astro.props;
+const B = import.meta.env.BASE_URL;
+---
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <a class="site-footer__logo" href={onHome ? "#top" : B}>
+        <img src={B + "img/logo-horizontal.svg"} alt="Медичний центр «Дбаю»" width="178" height="48" loading="lazy" />
+      </a>
+      <p class="site-footer__slogan">Дбати — це більше, ніж лікувати</p>
+    </div>
+    <div class="site-footer__contact">
+      <p>{address.street}, {address.city}</p>
+      <p>Тел.: <a href={phones.free.href}>{phones.free.label}</a> <span class="site-footer__muted">(безкоштовно)</span></p>
+      <ul class="site-footer__social" aria-label="Соцмережі" data-rec="R-UX-002">
+        {socials.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.name}</a></li>)}
+      </ul>
+    </div>
+    <ul class="site-footer__pages">
+      <li><FutureLink note={SOON}>Прайс</FutureLink></li>
+      <li><FutureLink note={SOON}>Пацієнтам</FutureLink></li>
+      <li><FutureLink note={SOON}>Відгуки</FutureLink></li>
+      <li><FutureLink note={SOON}>Договір публічної оферти</FutureLink></li>
+      <li><FutureLink note={SOON}>Політика конфіденційності</FutureLink></li>
+    </ul>
+  </div>
+  <div class="container site-footer__legal">
+    <p>{legal.company}. {legal.license}.</p>
+    <p>© 2026 Медичний центр «Дбаю», Ужгород</p>
+  </div>
+</footer>

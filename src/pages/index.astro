@@ -1,0 +1,51 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Routes from "../components/Routes.astro";
+import Declaration from "../components/Declaration.astro";
+import Approach from "../components/Approach.astro";
+import Doctors from "../components/Doctors.astro";
+import Updates from "../components/Updates.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import BookingPanel from "../components/BookingPanel.astro";
+import MobileBar from "../components/MobileBar.astro";
+
+const title = "Медичний центр «Дбаю» в Ужгороді — сімейний лікар, педіатр";
+const description = "Сімейна медицина і педіатрія в Ужгороді без білих халатів. Діагностика, вакцинація, декларація. Щодня, в неділю 10–16. 0800 4000 65 безкоштовно.";
+const ld = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MedicalClinic",
+      name: "Медичний центр «Дбаю»",
+      telephone: ["+380800400065", "+380501000065", "+380971050065"],
+      email: "dbayu.mc@gmail.com",
+      address: { "@type": "PostalAddress", streetAddress: "вул. Петра Лінтура, 15/6", addressLocality: "Ужгород", addressRegion: "Закарпатська область", addressCountry: "UA" },
+      openingHoursSpecification: [
+        { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "19:00" },
+        { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "09:00", closes: "16:00" },
+        { "@type": "OpeningHoursSpecification", dayOfWeek: "Sunday", opens: "10:00", closes: "16:00" },
+      ],
+      sameAs: ["https://www.instagram.com/dbayu.mc/", "https://www.facebook.com/dbayu.mc", "https://www.youtube.com/@dbayumc480"],
+    },
+    { "@type": "WebSite", name: "Медичний центр «Дбаю»", inLanguage: "uk" },
+  ],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <Header slot="header" />
+  <Hero />
+  <Routes />
+  <Declaration />
+  <Approach />
+  <Doctors />
+  <Updates />
+  <Contacts />
+  <Footer slot="footer" />
+  <BookingPanel slot="footer" />
+  <MobileBar slot="footer" />
+</Base>
+<script src="../scripts/main.ts"></script>

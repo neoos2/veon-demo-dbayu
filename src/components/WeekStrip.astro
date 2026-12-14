@@ -1,0 +1,29 @@
+---
+// Week strip (signature, BA-F002): Monday to Sunday, Sunday marked «працюємо».
+// "Today" is set by src/scripts/main.ts in Europe/Kyiv time; without JS the strip is the plain schedule.
+import { week } from "../data/clinic";
+interface Props { variant: "mini" | "full"; }
+const { variant } = Astro.props;
+---
+{variant === "mini" ? (
+  <div class="week week--mini" data-week>
+    <span class="visually-hidden">Графік роботи: пн–пт 08:00–19:00, сб 09:00–16:00, нд 10:00–16:00.</span>
+    {week.map((d) => (
+      <span class:list={["week__day", { "week__day--sun": d.key === 0 }]} data-day={d.key} aria-hidden="true">{d.short}</span>
+    ))}
+  </div>
+) : (
+  <div class="week-full" data-week-full>
+    <span class="week__marker" aria-hidden="true"></span>
+    <ol class="week week--full" data-week>
+      {week.map((d) => (
+        <li class:list={["week__day", { "week__day--sun": d.key === 0 }]} data-day={d.key}>
+          <span class="week__name"><abbr title={d.name}>{d.short}</abbr></span>
+          <span class="week__hours"><time>{d.open}</time>–<time>{d.close}</time></span>
+          {d.key === 0 && <span class="week__note">працюємо</span>}
+          <span class="week__today" hidden>сьогодні</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+)}

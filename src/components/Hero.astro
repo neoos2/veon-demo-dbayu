@@ -1,0 +1,38 @@
+---
+import WeekStrip from "./WeekStrip.astro";
+import { phones, address } from "../data/clinic";
+const B = import.meta.env.BASE_URL;
+---
+<section id="hero" class="hero" data-rec="GA-R006,W-R001,W-R002">
+  <div class="hero__field">
+    <div class="container hero__grid">
+      <h1 class="hero__title">Сімейний медичний центр в&nbsp;Ужгороді&nbsp;— без білих халатів</h1>
+
+      <div class="hero__copy">
+        <p class="hero__lead">Сімейна медицина, педіатрія та діагностика для дорослих і дітей.</p>
+        <div class="hero__actions">
+          <a class="btn btn--light" href="#contacts" data-book data-rec="R-UX-001">Записатись</a>
+          <a class="hero__phone" href={phones.free.href} data-rec="R-UX-002">{phones.free.label} <span>— безкоштовно</span></a>
+          <a class="hero__decl" href="#declaration" data-rec="R-UX-007">Підписати декларацію <span>огляд за декларацією безкоштовний</span></a>
+        </div>
+      </div>
+
+      <aside class="hero__now" aria-label="Графік і адреса">
+        <div class="hero__status" data-status>Працюємо щодня, включно з неділею</div>
+        <div class="hero__address">{address.street}, Ужгород</div>
+        <WeekStrip variant="mini" />
+      </aside>
+
+      <figure class="hero__photo">
+        <img
+          src={B + "img/hero-family-doctor-800.webp"}
+          srcset={`${B}img/hero-family-doctor-480.webp 480w, ${B}img/hero-family-doctor-800.webp 800w`}
+          sizes="(min-width: 64rem) 34vw, 100vw"
+          width="800" height="500"
+          alt="Лікарка «Дбаю» в червоному на прийомі з батьками і немовлям"
+          fetchpriority="high" decoding="async"
+        />
+      </figure>
+    </div>
+  </div>
+</section>

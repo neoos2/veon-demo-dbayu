@@ -1,0 +1,28 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { phones } from "../data/clinic";
+const B = import.meta.env.BASE_URL;
+---
+<Base lang="uk" title="Сторінку не знайдено — Медичний центр «Дбаю»" description="Такої сторінки немає. Поверніться на головну медичного центру «Дбаю» в Ужгороді.">
+  <Header slot="header" onHome={false} />
+  <section class="section notfound" aria-labelledby="nf-title">
+    <div class="container notfound__body">
+      <h1 id="nf-title">Такої сторінки немає</h1>
+      <p class="notfound__text">Можливо, адреса змінилась. Почніть з головної або зателефонуйте нам — підкажемо.</p>
+      <p class="notfound__actions">
+        <a class="btn btn--primary" href={B}>На головну</a>
+        <a class="btn btn--ghost" href={phones.free.href}>{phones.free.label}</a>
+      </p>
+    </div>
+  </section>
+  <Footer slot="footer" onHome={false} />
+</Base>
+<script src="../scripts/main.ts"></script>
+<style>
+  .notfound__body { display: grid; gap: var(--s-3); justify-items: start; min-height: 50svh; align-content: center; }
+  .notfound h1 { font-size: var(--fs-h2); text-wrap: balance; }
+  .notfound__text { font-size: var(--fs-lead); max-width: 46ch; }
+  .notfound__actions { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+</style>

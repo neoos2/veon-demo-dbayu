@@ -1,0 +1,12 @@
+---
+// Bottom action bar on phones: call, Viber, book. Text labels, not only icons (R-UX-002, R-UX-003).
+import Icon from "./Icon.astro";
+import { phones, channels } from "../data/clinic";
+interface Props { home?: string; }
+const { home = "" } = Astro.props;
+---
+<nav class="mbar" aria-label="Швидкий звʼязок" data-rec="R-UX-002,R-UX-003">
+  <a class="mbar__item" href={phones.free.href}><Icon name="phone" size={20} /><span>Подзвонити</span></a>
+  <a class="mbar__item" href={channels.viber}><Icon name="viber" size={20} /><span>Viber</span></a>
+  <a class="mbar__item mbar__item--book" href={`${home}#contacts`} data-book>Записатись</a>
+</nav>
